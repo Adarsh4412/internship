@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive to-do list application to organize daily tasks.">
+  <title>TaskFlow - To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PLAN YOUR DAY</p>
+        <h1>TaskFlow<span>.</span></h1>
+        <p class="subtitle">A little progress each day adds up.</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark mode">🌙 Dark mode</button>
+    </header>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card">
+        <span class="stat-icon">📋</span>
+        <div><p>Total tasks</p><strong id="totalCount">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">⌛</span>
+        <div><p>Pending</p><strong id="pendingCount">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">✓</span>
+        <div><p>Completed</p><strong id="completedCount">0</strong></div>
+      </article>
+    </section>
+
+    <section class="panel add-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">GET THINGS DONE</p><h2>Add a new task</h2></div>
+      </div>
+      <form id="taskForm" novalidate>
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input id="taskInput" type="text" maxlength="100" placeholder="What do you need to do?" autocomplete="off">
+        <div class="form-grid">
+          <div>
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput">
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label for="dueDateInput">Due date</label>
+            <input id="dueDateInput" type="date">
+          </div>
+        </div>
+        <p id="formError" class="error" role="alert"></p>
+        <button class="primary-btn" type="submit">＋ Add task</button>
+      </form>
+    </section>
+
+    <section class="panel tasks-panel">
+      <div class="tasks-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>My tasks</h2></div>
+        <span id="visibleCount" class="count-pill">0 tasks</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+        </label>
+        <select id="filterInput" aria-label="Filter tasks">
+          <option value="all">All tasks</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Other</option>
+        </select>
+      </div>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🗂️</div>
+        <h3>No tasks found</h3>
+        <p>Add a task or change your search and filters.</p>
+      </div>
+    </section>
+    <footer>TaskFlow <span>•</span> Your tasks are saved on this device.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
